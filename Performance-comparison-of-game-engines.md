@@ -5,9 +5,36 @@ Implement mesh (3D) and sprite (2D) generators in Unity and Godot game engines a
 # Intro
 Unity and Godot are two prominent game development engines, each with its own strengths. Unity is well-known for its robust feature set and extensive platform support, while Godot is celebrated for its lightweight, flexible design and open-source nature. Both engines offer advanced rendering capabilities, such as Unity's Entity Component System (ECS) and Godot's MultiMesh, which are designed to optimise performance in complex scenes.
 
-_“The Entities package, part of Unity's Data-Oriented Technology Stack (DOTS), provides a data-oriented implementation of the Entity Component System (ECS) architecture.”_ [[[from docs.unity.com](https://docs.unity3d.com/Packages/com.unity.entities@1.2/manual/index.htmlhttps://docs.unity3d.com/Packages/com.unity.entities@1.2/manual/index.html)]]
+_“The Entities package, part of Unity's Data-Oriented Technology Stack (DOTS), provides a data-oriented implementation of the Entity Component System (ECS) architecture.”_ [[from docs.unity.com](https://docs.unity3d.com/Packages/com.unity.entities@1.2/manual/index.htmlhttps://docs.unity3d.com/Packages/com.unity.entities@1.2/manual/index.html)]
+
+_“MultiMesh provides low-level mesh instancing. Drawing thousands of MeshInstance3D nodes can be slow, since each object is submitted to the GPU then drawn individually. MultiMesh is much faster as it can draw thousands of instances with a single draw call, resulting in less API overhead. As a drawback, if the instances are too far away from each other, performance may be reduced as every single instance will always render (they are spatially indexed as one, for the whole object). Since instances may have any behaviour, the AABB used for visibility must be provided by the user.”_ [[from docs.godotengine.org](https://docs.godotengine.org/en/stable/classes/class_multimesh.html#description)]
+
+The aim of this evaluation is to compare the performance of Unity and Godot in both 2D and 3D rendering. The comparison will include traditional rendering techniques and advanced methodologies such as Entity Component System (ECS) in Unity and MultiMesh in Godot. This analysis seeks to determine which engine performs better under various rendering scenarios.
 
 # Implementation
+Two sets of game prototypes (one in 2D and one in 3D) were created in both Unity and Godot, with further implementation of ECS in Unity and MultiMesh in Godot for the advanced rendering scenarios.
+
+The following development environment was used for prototyping:
+* Unity Version: 2022.3.21 LTS (URP)
+* Godot Version: 4.2
+* CPU: Intel Core i7-8559U 2.7GHz
+* GPU: Intel Iris Plus Graphics 655
+* RAM: 16GB DDR4
+* OS: Windows 10 Pro
+
+The prototypes used an identical set of assets: 2D sprites and 3D meshes, with identical behaviour for game objects.
+Each prototype represents a game scene with object spawners for rendering and logic for controlling them. Below are the code snippets implementing each of them:
+For the **regular generation** of 2D sprites and 3D meshes in Unity, both with and without behaviour, _PrefabSpawner.cs_ is used. This script handles the instantiation of objects in circular patterns with renderers.
+
+Additionally, to display the current FPS value (without vertical synchronisation), a pair of classes is used: _HudController.cs_ and _HudView.cs_, along with an auxiliary class for switching between scenes with different implementations: _SceneHandler.cs_.
+The object behaviour is implemented using the classes _RotationBehaviour2D.cs_ and _RotationBehaviour3D.cs_.
+The objects with renderers are prefabs named _SimpleHumster - [name of technique]_ and _SimpleTree - [name of technique]_.
+To use the ECS pattern and technology in Unity, we first need to create a sub-scene.
+
+Next, we create code for the component, entity, and its baker, as well as the system used in ECS (_Spawner.cs_, _SpawnerAuthoring.cs_, and _SpawnerSystem.cs_).
+
+We also create corresponding components, entities, and systems for the rotation behaviour of the object.
+
 
 # Results and analysis
 
