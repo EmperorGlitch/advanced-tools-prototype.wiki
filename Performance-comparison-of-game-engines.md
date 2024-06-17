@@ -67,9 +67,25 @@ We also create corresponding components, entities, and systems for the rotation 
 
 # Results and analysis
 
+Unity 2D
+![image](https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/08eef11b-3397-495e-87b4-cfbc1684de48)
+
+Unity 3D
+![image](https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/9d771d5d-a667-4319-b79c-c7e2ba2f3bac)
+
+Godot 2D
+![image](https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/270c3531-b31b-4206-a1e1-487e6776c0ea)
+
+Godot 3D
+![image](https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/5ee96c22-9633-4c22-8d9c-6ed67b103154)
 
 
+Unity & Godot 2D
+![image](https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/25eb35bc-9676-4636-aaad-09e4f0564503)
 
+
+Unity & Godot 3D
+![image](https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/0d19c87c-0717-4489-a45a-bfb1199ce578)
 
 
 # Conclusion
