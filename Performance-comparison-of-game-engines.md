@@ -48,36 +48,47 @@ Next, we create code for the component, entity, and its baker, as well as the sy
 
 We also create corresponding components, entities, and systems for the rotation behaviour of the object.
 
+"For the prototype in Godot, I will also implement a similar structure for the project and scene. A fragment is shown below, except that all 2D spawners are located in one scene, Performance2D.tscn, and all 3D spawners in Performance3D.tscn."
+
 <img src="https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/f9145cf5-dda4-433d-b001-4d7e96b32e3a" width="200"> <img src="https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/47db20fd-095f-497e-b6e5-f9e66dda5ae2" width="200"> 
 
-Для годота мы реализуем те же компоненты, включая Behaviour*.cs и PrefabSpawner.gd на GDScript и С# (.Net), которые выглядят следующим образом:
+"The prototype implementation is also similar to Unity, presented in the PrefabSpawner.gd, Behaviour*.cs scripts.":
+
 <img src="https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/5c2f947f-5a87-4cb7-80d4-64c641f1b77c" width="600">
 <br/><br/>   
 <img src="https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/47a42cab-07e1-4795-8962-69b9365ea339" width="560"> 
-<br/><br/>   
+<br/><br/> 
+
+"The implementation of the rendering optimization technology MultiMesh is presented in the corresponding scripts for 2D and 3D respectively."
+  
 <img src="https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/b9c9f35f-3341-452b-89b4-0eb0553ae6cc" width="690"> 
 <br/><br/>   
 <img src="https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/6999358a-ba57-4bc9-ae46-387b410a3733" width="550"> 
 
 # Results and analysis
 
-Unity 2D
+"Let's consider the obtained results of FPS measurements of scene rendering depending on the number of objects."
+
+"First, let's consider 2D rendering in Unity. It is clear that rendering objects without behaviour is faster than other methods, so we will not consider it further and focus on regular instancing and the use of ECS. Here, we can notice a performance gain of 25 to 55% relative to the regular rendering method."
+
 <img src="https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/a9c936a3-fd6e-45d8-9638-9630b211d6c8" width="500">
 
-Unity 3D
+"A similar picture is observed for 3D in Unity."
+
 <img src="https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/18143d6c-531d-448e-adf1-17193c03ecc9" width="500">
 
-Godot 2D
+"In Godot, we can notice approximately the same ratios for using regular rendering and when using the MultiMesh technology. In this case, the result is even more evident."
+
 <img src="https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/270c3531-b31b-4206-a1e1-487e6776c0ea" width="500">
 
 Godot 3D
 <img src="https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/d69d3c6d-ed30-42b5-bd8f-ecde1069134e" width="500">
 
+"As for the comparison between Godot and Unity, for 2D MultiMesh, Godot wins in performance over Unity ECS, which can be explained by the separate 2D renderer in Godot."
 
-Unity & Godot 2D
 <img src="https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/25eb35bc-9676-4636-aaad-09e4f0564503" width="500">
 
-
+In the case of a 3D scene, Unity ECS shows better performance compared to MultiMesh in Godot.
 Unity & Godot 3D
 <img src="https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/18ebf337-fbc6-47a1-a3b7-e108b6aabf79" width="500">
 
