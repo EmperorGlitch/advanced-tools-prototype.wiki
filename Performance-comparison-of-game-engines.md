@@ -26,23 +26,7 @@ The prototypes used an identical set of assets: 2D sprites and 3D meshes, with i
 Each prototype represents a game scene with object spawners for rendering and logic for controlling them. Below are the code snippets implementing each of them:
 For the **regular generation** of 2D sprites and 3D meshes in Unity, both with and without behaviour, _PrefabSpawner.cs_ is used. This script handles the instantiation of objects in circular patterns with renderers.
 
-![1](https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/d2233b59-3dd3-40a7-83e5-0556a8230b53)
-
-``        if (isStarted && selectedPrefabsCount > currentPrefabsCount)``
-        ``{``
-            ``int spawnedCount = Mathf.Min(maxSpawnedPrefabsPerFrame, selectedPrefabsCount - currentPrefabsCount);``
-
-            ``for (int i = 0; i < spawnedCount; i++)``
-            ``{``
-                ``Vector3 position = new Vector3(radius * MathF.Cos(2 * (float)Math.PI * i / spawnedCount), ``
-                ``radius * MathF.Sin(2 * (float)Math.PI * i / spawnedCount), 0);``
-
-                ``Instantiate(prefab, position, Quaternion.identity);``
-                ``currentPrefabsCount++;``
-            ``}``
-
-            ``OnSpawn?.Invoke(currentPrefabsCount);``
-        ``}``
+<img src="https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/d2233b59-3dd3-40a7-83e5-0556a8230b53" width="750">
 
 Additionally, to display the current FPS value (without vertical synchronisation), a pair of classes is used: _HudController.cs_ and _HudView.cs_, along with an auxiliary class for switching between scenes with different implementations: _SceneHandler.cs_.
 The object behaviour is implemented using the classes _RotationBehaviour2D.cs_ and _RotationBehaviour3D.cs_.
@@ -50,42 +34,52 @@ The objects with renderers are prefabs named _SimpleHumster - [name of technique
 
 To use the ECS pattern and technology in Unity, we first need to create a sub-scene.
 
-![2](https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/7e2d71a7-cd3d-4784-a7a1-4eb048fe2d8c)
+<img src="https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/7e2d71a7-cd3d-4784-a7a1-4eb048fe2d8c" width="270">
 
 
 Next, we create code for the component, entity, and its baker, as well as the system used in ECS (_Spawner.cs_, _SpawnerAuthoring.cs_, and _SpawnerSystem.cs_).
 
-![3](https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/f8848108-cb0e-427f-89f9-1c36085a3ae9)
 
-![4](https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/b04e5d54-f226-4918-b807-32b653a8ee2d)
-
-![5](https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/5326958d-14d1-4ddf-8d6e-e58501eb6795)
-
+<img src="https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/f8848108-cb0e-427f-89f9-1c36085a3ae9" width="300"> 
+<br/><br/> 
+<img src="https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/b04e5d54-f226-4918-b807-32b653a8ee2d" width="600">
+<br/><br/>   
+<img src="https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/5326958d-14d1-4ddf-8d6e-e58501eb6795" width="900">
 
 We also create corresponding components, entities, and systems for the rotation behaviour of the object.
 
+<img src="https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/f9145cf5-dda4-433d-b001-4d7e96b32e3a" width="200"> <img src="https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/47db20fd-095f-497e-b6e5-f9e66dda5ae2" width="200"> 
+
+Для годота мы реализуем те же компоненты, включая Behaviour*.cs и PrefabSpawner.gd на GDScript и С# (.Net), которые выглядят следующим образом:
+<img src="https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/5c2f947f-5a87-4cb7-80d4-64c641f1b77c" width="600">
+<br/><br/>   
+<img src="https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/47a42cab-07e1-4795-8962-69b9365ea339" width="560"> 
+<br/><br/>   
+<img src="https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/b9c9f35f-3341-452b-89b4-0eb0553ae6cc" width="690"> 
+<br/><br/>   
+<img src="https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/6999358a-ba57-4bc9-ae46-387b410a3733" width="550"> 
 
 # Results and analysis
 
 Unity 2D
-![image](https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/08eef11b-3397-495e-87b4-cfbc1684de48)
+<img src="https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/08eef11b-3397-495e-87b4-cfbc1684de48" width="500">
 
 Unity 3D
-![image](https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/9d771d5d-a667-4319-b79c-c7e2ba2f3bac)
+<img src="https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/9d771d5d-a667-4319-b79c-c7e2ba2f3bac" width="500">
 
 Godot 2D
-![image](https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/270c3531-b31b-4206-a1e1-487e6776c0ea)
+<img src="https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/270c3531-b31b-4206-a1e1-487e6776c0ea" width="500">
 
 Godot 3D
-![image](https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/5ee96c22-9633-4c22-8d9c-6ed67b103154)
+<img src="https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/5ee96c22-9633-4c22-8d9c-6ed67b103154" width="500">
 
 
 Unity & Godot 2D
-![image](https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/25eb35bc-9676-4636-aaad-09e4f0564503)
+<img src="https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/25eb35bc-9676-4636-aaad-09e4f0564503" width="500">
 
 
 Unity & Godot 3D
-![image](https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/0d19c87c-0717-4489-a45a-bfb1199ce578)
+<img src="https://github.com/EmperorGlitch/advanced-tools-prototype/assets/66968681/0d19c87c-0717-4489-a45a-bfb1199ce578" width="500">
 
 
 # Conclusion
